@@ -4,11 +4,10 @@ import Debug.Trace
 
 main = do
   contents <- readFile "input.txt"
+  -- first star
   print . product . getMostCommon 3 . map read . lines $ contents
+  -- second star
   print . product . getLeastCommon 3 . map read . lines $ contents
-
-intIdent :: Int -> Int
-intIdent n = n
 
 getLeastCommon :: Int -> [Int] -> [Int]
 getLeastCommon n = take n . map fst . sortBy (comparing snd) . countOccurences []

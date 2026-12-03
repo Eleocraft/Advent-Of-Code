@@ -14,7 +14,6 @@
       let
         haskell-toolchain = pkgs.haskellPackages.ghcWithPackages (pkgs: with pkgs; [
           haskell-language-server
-          stack
         ]);
       in
       {
@@ -22,7 +21,6 @@
         pkgs.mkShell {
           nativeBuildInputs = with pkgs; [
             haskell-toolchain
-            
           ];
         };
       };
